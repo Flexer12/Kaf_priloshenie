@@ -6,100 +6,400 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
-    <height>700</height>
+    <width>1200</width>
+    <height>900</height>
    </rect>
   </property>
+  <property name="minimumSize">
+   <size>
+    <width>1000</width>
+    <height>800</height>
+   </size>
+  </property>
   <property name="windowTitle">
-   <string>Система сортировки кубиков</string>
+   <string>🧩 Система сортировки кубиков - МИРЭА</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 1,
+        stop: 0 #001a33, stop: 0.5 #003366, stop: 1 #0055a4);
+}</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QVBoxLayout" name="verticalLayout">
+   <layout class="QVBoxLayout" name="verticalLayout" spacing="15" stretch="0,0,0,1,0">
+    <property name="leftMargin">
+     <number>30</number>
+    </property>
+    <property name="topMargin">
+     <number>30</number>
+    </property>
+    <property name="rightMargin">
+     <number>30</number>
+    </property>
+    <property name="bottomMargin">
+     <number>30</number>
+    </property>
     <item>
      <widget class="QLabel" name="label_title">
       <property name="text">
-       <string>Настройка цветов путей:</string>
+       <string>🧩 СИСТЕМА СОРТИРОВКИ КУБИКОВ</string>
       </property>
-      <property name="font">
-       <font>
-        <pointsize>12</pointsize>
-        <weight>75</weight>
-        <bold>true</bold>
-       </font>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    padding: 20px;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #0055a4, stop:0.5 #0073e6, stop:1 #0099ff);
+    border-radius: 15px;
+    border: 3px solid #003366;
+}</string>
       </property>
      </widget>
     </item>
     <item>
-     <layout class="QGridLayout" name="gridLayout">
+     <widget class="QLabel" name="label_subtitle">
+      <property name="text">
+       <string>МИРЭА - Российский технологический университет</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    color: #e6f2ff;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px;
+    background: #003366;
+    border-radius: 8px;
+    border: 2px solid #0055a4;
+}</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <layout class="QGridLayout" name="gridLayout" rowstretch="0,0" columnstretch="1,1,1,1" spacing="15">
       <item row="0" column="0">
        <widget class="QLabel" name="label_path1">
         <property name="text">
-         <string>Путь 1:</string>
+         <string>🔷 Путь 1:</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QLabel {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px;
+    background: #0073e6;
+    border-radius: 8px;
+    border: 2px solid #0055a4;
+}</string>
         </property>
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QComboBox" name="comboPath1"/>
+       <widget class="QComboBox" name="comboPath1">
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #0055a4, stop:1 #003366);
+    border: 2px solid #0073e6;
+    border-radius: 8px;
+    padding: 10px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 140px;
+}
+QComboBox:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #0073e6, stop:1 #0055a4);
+    border: 2px solid #0099ff;
+}
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 25px;
+    border-left: 2px solid #0073e6;
+}
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid white;
+    width: 0px;
+    height: 0px;
+}
+QComboBox QAbstractItemView {
+    background: #003366;
+    border: 2px solid #0073e6;
+    selection-background-color: #0055a4;
+    color: white;
+    font-weight: bold;
+}</string>
+        </property>
+       </widget>
       </item>
       <item row="0" column="2">
        <widget class="QLabel" name="label_path2">
         <property name="text">
-         <string>Путь 2:</string>
+         <string>🔹 Путь 2:</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QLabel {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px;
+    background: #0073e6;
+    border-radius: 8px;
+    border: 2px solid #0055a4;
+}</string>
         </property>
        </widget>
       </item>
       <item row="0" column="3">
-       <widget class="QComboBox" name="comboPath2"/>
+       <widget class="QComboBox" name="comboPath2">
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #0055a4, stop:1 #003366);
+    border: 2px solid #0073e6;
+    border-radius: 8px;
+    padding: 10px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 140px;
+}
+QComboBox:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #0073e6, stop:1 #0055a4);
+    border: 2px solid #0099ff;
+}
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 25px;
+    border-left: 2px solid #0073e6;
+}
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid white;
+    width: 0px;
+    height: 0px;
+}
+QComboBox QAbstractItemView {
+    background: #003366;
+    border: 2px solid #0073e6;
+    selection-background-color: #0055a4;
+    color: white;
+    font-weight: bold;
+}</string>
+        </property>
+       </widget>
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="label_path3">
         <property name="text">
-         <string>Путь 3:</string>
+         <string>🌀 Путь 3:</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QLabel {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px;
+    background: #0073e6;
+    border-radius: 8px;
+    border: 2px solid #0055a4;
+}</string>
         </property>
        </widget>
       </item>
       <item row="1" column="1">
-       <widget class="QComboBox" name="comboPath3"/>
+       <widget class="QComboBox" name="comboPath3">
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #0055a4, stop:1 #003366);
+    border: 2px solid #0073e6;
+    border-radius: 8px;
+    padding: 10px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 140px;
+}
+QComboBox:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #0073e6, stop:1 #0055a4);
+    border: 2px solid #0099ff;
+}
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 25px;
+    border-left: 2px solid #0073e6;
+}
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid white;
+    width: 0px;
+    height: 0px;
+}
+QComboBox QAbstractItemView {
+    background: #003366;
+    border: 2px solid #0073e6;
+    selection-background-color: #0055a4;
+    color: white;
+    font-weight: bold;
+}</string>
+        </property>
+       </widget>
       </item>
       <item row="1" column="2">
        <widget class="QLabel" name="label_path4">
         <property name="text">
-         <string>Путь 4:</string>
+         <string>💠 Путь 4:</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QLabel {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px;
+    background: #0073e6;
+    border-radius: 8px;
+    border: 2px solid #0055a4;
+}</string>
         </property>
        </widget>
       </item>
       <item row="1" column="3">
-       <widget class="QComboBox" name="comboPath4"/>
+       <widget class="QComboBox" name="comboPath4">
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #0055a4, stop:1 #003366);
+    border: 2px solid #0073e6;
+    border-radius: 8px;
+    padding: 10px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 140px;
+}
+QComboBox:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #0073e6, stop:1 #0055a4);
+    border: 2px solid #0099ff;
+}
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 25px;
+    border-left: 2px solid #0073e6;
+}
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid white;
+    width: 0px;
+    height: 0px;
+}
+QComboBox QAbstractItemView {
+    background: #003366;
+    border: 2px solid #0073e6;
+    selection-background-color: #0055a4;
+    color: white;
+    font-weight: bold;
+}</string>
+        </property>
+       </widget>
       </item>
      </layout>
     </item>
     <item>
-     <layout class="QHBoxLayout" name="horizontalLayout">
+     <layout class="QHBoxLayout" name="horizontalLayout" spacing="20">
       <item>
        <widget class="QPushButton" name="btnStart">
         <property name="text">
-         <string>СТАРТ</string>
+         <string>🚀 ЗАПУСК СИСТЕМЫ</string>
         </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-          <weight>75</weight>
-          <bold>true</bold>
-         </font>
+        <property name="styleSheet">
+         <string notr="true">QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #0066cc, stop:1 #0088ff);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    min-width: 200px;
+}
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #0088ff, stop:1 #0066cc);
+    border: 2px solid #e6f2ff;
+}
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #003366, stop:1 #0055a4);
+}
+QPushButton:disabled {
+    background: #666666;
+    color: #cccccc;
+    border: 2px solid #999999;
+}</string>
         </property>
        </widget>
       </item>
       <item>
        <widget class="QPushButton" name="btnStop">
         <property name="text">
-         <string>СТОП</string>
+         <string>⏹️ ОСТАНОВКА</string>
         </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-          <weight>75</weight>
-          <bold>true</bold>
-         </font>
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #cc0000, stop:1 #ff3333);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    min-width: 200px;
+}
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #ff3333, stop:1 #cc0000);
+    border: 2px solid #ffe6e6;
+}
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #990000, stop:1 #cc0000);
+}
+QPushButton:disabled {
+    background: #666666;
+    color: #cccccc;
+    border: 2px solid #999999;
+}</string>
         </property>
        </widget>
       </item>
@@ -113,14 +413,16 @@
         <height>480</height>
        </size>
       </property>
-      <property name="maximumSize">
-       <size>
-        <width>640</width>
-        <height>480</height>
-       </size>
-      </property>
       <property name="styleSheet">
-       <string notr="true">background-color: rgb(100, 100, 100); border: 2px solid black;</string>
+       <string notr="true">QLabel {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #003366, stop:1 #0055a4);
+    border: 3px solid #0073e6;
+    border-radius: 10px;
+    color: #e6f2ff;
+    font-size: 16px;
+    font-weight: bold;
+}</string>
       </property>
       <property name="text">
        <string/>
@@ -131,15 +433,51 @@
      </widget>
     </item>
     <item>
-     <widget class="QTextEdit" name="textLog">
-      <property name="maximumSize">
-       <size>
-        <width>16777215</width>
-        <height>100</height>
-       </size>
+     <widget class="QLabel" name="label_log_title">
+      <property name="text">
+       <string>📋 ЖУРНАЛ СИСТЕМЫ МИРЭА:</string>
       </property>
       <property name="styleSheet">
-       <string notr="true">background-color: rgb(240, 240, 240);</string>
+       <string notr="true">QLabel {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 8px;
+    background: #0055a4;
+    border-radius: 8px;
+    border: 2px solid #0073e6;
+}</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTextEdit" name="textLog">
+      <property name="maximumHeight">
+       <number>150</number>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QTextEdit {
+    background-color: #00264d;
+    border: 2px solid #0055a4;
+    border-radius: 8px;
+    color: #e6f2ff;
+    font-size: 12px;
+    padding: 10px;
+    selection-background-color: #0073e6;
+}
+QScrollBar:vertical {
+    background: #003366;
+    width: 15px;
+    border-radius: 7px;
+}
+QScrollBar::handle:vertical {
+    background: #0073e6;
+    border-radius: 7px;
+    min-height: 20px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #0099ff;
+}</string>
       </property>
      </widget>
     </item>
