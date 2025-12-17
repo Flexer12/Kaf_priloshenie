@@ -101,11 +101,30 @@ class CubeSortingApp:
 
             path_colors = self.window.get_path_colors()
 
-            # Проверка уникальности цветов
-            used_colors = [color for color in path_colors.values() if color != "Не используется"]
+            # ОБНОВЛЕНО: Улучшенная проверка цветов
+            # Проверка уникальности цветов (исключая "Не используется")
+            used_colors = [color for color in path_colors.values()
+                           if color != "Не используется"]
+
+            # Проверяем, что есть хотя бы один активный путь
+            if len(used_colors) == 0:
+                self.window.log_message("⚠️ Внимание: Все пути отключены!")
+                self.window.log_message("⚠️ Выберите хотя бы один цвет для сортировки")
+                self.window.animate_error()
+                return
+
             if len(used_colors) != len(set(used_colors)):
                 self.window.log_message("❌ Ошибка: Цвета должны быть уникальными!")
                 self.window.log_message("⚠️ Пожалуйста, выберите разные цвета для каждого пути")
+                self.window.animate_error()
+                return
+
+            # Проверяем, что не выбрано больше 4 цветов
+            active_paths = sum(1 for color in path_colors.values()
+                               if color != "Не используется")
+            if active_paths > 4:
+                self.window.log_message("❌ Ошибка: Максимум 4 активных пути!")
+                self.window.log_message("⚠️ Используйте 'Не используется' для отключения путей")
                 self.window.animate_error()
                 return
 
@@ -117,7 +136,19 @@ class CubeSortingApp:
                 self.window.log_message("✅ Сортировка запущена")
                 self.window.log_message("📹 Камера активирована")
                 self.window.log_message("🎯 Готов к обнаружению кубиков...")
-                self.window.log_message("🟦 Зона распознавания: синий прямоугольник в центре")
+
+                # ОБНОВЛЕНО: Показываем активные пути
+                active_paths_info = []
+                for path_num, color in path_colors.items():
+                    if color != "Не используется":
+                        active_paths_info.append(f"Путь {path_num}: {color}")
+
+                if active_paths_info:
+                    self.window.log_message("📋 Активные пути:")
+                    for info in active_paths_info:
+                        self.window.log_message(f"   • {info}")
+
+                self.window.log_message("🟦 Зона распознавания: зеленый прямоугольник в центре")
                 self.window.animate_start_success()
             else:
                 self.window.log_message("❌ Ошибка запуска камеры")

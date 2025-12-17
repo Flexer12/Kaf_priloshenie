@@ -270,7 +270,8 @@ class MainWindow(QMainWindow):
 
     def setup_ui(self):
         """Настройка элементов интерфейса"""
-        colors = ["🔴 Красный", "🔵 Синий", "⚪ Белый", "🟡 Желтый", "⚫ Не используется"]
+        # ОБНОВЛЕНО: Добавлен зеленый цвет
+        colors = ["🔴 Красный", "🔵 Синий", "🟢 Зеленый", "⚪ Белый", "🟡 Желтый", "⚫ Не используется"]
 
         for combo in [self.comboPath1, self.comboPath2, self.comboPath3, self.comboPath4]:
             combo.addItems(colors)
@@ -296,10 +297,17 @@ class MainWindow(QMainWindow):
 
     def set_random_colors(self):
         """Установка случайных уникальных цветов для путей"""
-        available_colors = ["🔴 Красный", "🔵 Синий", "⚪ Белый", "🟡 Желтый"]
+        # ОБНОВЛЕНО: Добавлен зеленый цвет в доступные
+        available_colors = ["🔴 Красный", "🔵 Синий", "🟢 Зеленый", "⚪ Белый", "🟡 Желтый"]
 
         # Выбираем случайные цвета для каждого пути
-        selected_colors = random.sample(available_colors, 4)
+        # Если доступных цветов меньше 4, используем все доступные
+        num_to_select = min(4, len(available_colors))
+        selected_colors = random.sample(available_colors, num_to_select)
+
+        # Если выбрали меньше 4 цветов, добавляем "Не используется"
+        while len(selected_colors) < 4:
+            selected_colors.append("⚫ Не используется")
 
         # Устанавливаем выбранные цвета в комбобоксы
         self.comboPath1.setCurrentText(selected_colors[0])
@@ -327,8 +335,12 @@ class MainWindow(QMainWindow):
 
         painter.setPen(QColor(255, 255, 255))
         painter.setFont(QFont("Arial", 16, QFont.Weight.Bold))
+
+        # ОБНОВЛЕНО: Добавлен зеленый цвет в текст
         painter.drawText(pixmap.rect(), Qt.AlignmentFlag.AlignCenter,
                          "📷 СИСТЕМА распознования\n\n"
+                         "🔴 🔵 🟢 ⚪ 🟡\n"
+                         "Доступные цвета\n\n"
                          "🚀 Нажмите 'ЗАПУСК СИСТЕМЫ'\n"
                          "для активации камеры")
 
@@ -343,9 +355,11 @@ class MainWindow(QMainWindow):
 
     def get_path_colors(self):
         """Получить настройки цветов для путей"""
+        # ОБНОВЛЕНО: Добавлено отображение зеленого цвета
         color_map = {
             "🔴 Красный": "Красный",
             "🔵 Синий": "Синий",
+            "🟢 Зеленый": "Зеленый",  # ДОБАВЛЕНО
             "⚪ Белый": "Белый",
             "🟡 Желтый": "Желтый",
             "⚫ Не используется": "Не используется"
@@ -372,6 +386,26 @@ class MainWindow(QMainWindow):
             self.labelCamera.setPixmap(pixmap)
         except Exception as e:
             print(f"Ошибка обновления камеры: {e}")
+
+    def check_color_availability(self, color_to_check):
+        """Проверка, доступен ли цвет для выбора (не занят другими путями)"""
+        color_map = {
+            "🔴 Красный": "Красный",
+            "🔵 Синий": "Синий",
+            "🟢 Зеленый": "Зеленый",
+            "⚪ Белый": "Белый",
+            "🟡 Желтый": "Желтый",
+            "⚫ Не используется": "Не используется"
+        }
+
+        selected_colors = []
+        for combo in [self.comboPath1, self.comboPath2, self.comboPath3, self.comboPath4]:
+            color_text = combo.currentText()
+            color_name = color_map.get(color_text, "")
+            if color_name != "Не используется":
+                selected_colors.append(color_name)
+
+        return color_map.get(color_to_check, "") not in selected_colors
 
     # Анимации в стиле МИРЭА
     def animate_button_click(self, button):
@@ -429,9 +463,11 @@ class MainWindow(QMainWindow):
     def animate_color_detection(self, color):
         """Анимация обнаружения цвета"""
         try:
+            # ОБНОВЛЕНО: Добавлен зеленый цвет
             color_map = {
                 "Красный": "#ff4444",
                 "Синий": "#0073e6",
+                "Зеленый": "#44ff44",  # ДОБАВЛЕНО
                 "Белый": "#ffffff",
                 "Желтый": "#ffcc00"
             }
